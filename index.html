@@ -1,371 +1,193 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FCIT Student Portal</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>FCITSA | BangBangSeng</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 <body>
-  <canvas id="smartCanvas" aria-hidden="true"></canvas>
-
-  <div class="soft-bg" aria-hidden="true">
-    <span class="orb orb-one"></span>
-    <span class="orb orb-two"></span>
-    <span class="orb orb-three"></span>
-    <span class="grid-light"></span>
-  </div>
-
-  <div class="damage-overlay" id="damageOverlay" aria-hidden="true"></div>
-  <div class="transition-layer" id="transitionLayer" aria-hidden="true">
-    <div class="tile-reveal" id="tileReveal"></div>
-  </div>
-
-  <div class="developer-credit" aria-hidden="true">Developed by FCIT Student Association</div>
-
-  <!-- Login Page -->
-  <section class="login-page" id="loginPage">
-    <div class="login-card glass-panel" id="loginCard">
-      <div class="login-title-row">
-        <div class="portal-icon" aria-hidden="true">
-          <img id="portalIcon" src="icon.png" alt="" />
-          <span class="icon-fallback">FCIT</span>
-        </div>
-        <h1>FCIT Student Portal</h1>
-      </div>
-
-      <form id="loginForm">
-        <div class="input-group">
-          <label for="username">Username</label>
-          <input type="text" id="username" placeholder="Enter your username" autocomplete="username" required />
-        </div>
-
-        <div class="input-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required />
-        </div>
-
-        <button class="primary-btn login-btn" type="submit">Log In</button>
-      </form>
-
-      <p class="login-helper">Student: student / student123 · Admin: admin / admin123</p>
+  <header>
+    <div class="bar">
+      <div class="brand"><span class="logo" data-placeholder="logos/bbs/bbs.svg">BBS</span>BangBangSeng</div>
+      <button id="avatar" aria-label="Membership profile" aria-expanded="false" aria-controls="profile" data-placeholder="avatars/avatar.jpg">
+        <!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-circle-user-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 20a6 6 0 0 0-12 0" />
+  <circle cx="12" cy="10" r="4" />
+  <circle cx="12" cy="12" r="10" />
+</svg>
+      </button>
     </div>
-  </section>
-
-  <!-- Main Page -->
-  <main class="app hidden" id="mainApp">
-    <header class="topbar glass-panel">
-      <div class="brand">
-        <div class="brand-icon">FC</div>
-        <div>
-          <h2>FCIT Student Association</h2>
-          <span>Interactive student service platform</span>
-        </div>
-      </div>
-
-      <div class="topbar-actions">
-        <label class="search-box" for="globalSearch">
-          <span>⌕</span>
-          <input type="search" id="globalSearch" placeholder="Search events, feedback, posts..." />
-        </label>
-        <span class="user-chip" id="userChip">student: Student</span>
-        <button class="secondary-btn" id="logoutBtn" type="button">Log Out</button>
-      </div>
-    </header>
-
-    <div class="container">
-      <section class="hero-card glass-panel">
-        <div>
-          <p class="eyebrow">Smart Campus Workspace</p>
-          <h1>Welcome, <span id="displayName">Student</span>.</h1>
-          <p>View activities, register for events, submit feedback, join community discussions, and help FCITSA improve student life.</p>
-          <div class="hero-actions">
-            <button class="primary-btn jump-tab" type="button" data-jump="events">Explore Events</button>
-            <button class="secondary-btn jump-tab" type="button" data-jump="feedback">Give Feedback</button>
-          </div>
-        </div>
-
-        <form class="quick-feedback glass-panel" id="quickFeedbackForm">
-          <h3>Quick Feedback</h3>
-          <p>Send a fast idea or problem report to FCITSA.</p>
-          <input id="quickFeedbackInput" type="text" placeholder="Example: Need more web workshop sessions" />
-          <button class="primary-btn small-btn" type="submit">Submit Idea</button>
-        </form>
-      </section>
-
-      <section class="metric-grid">
-        <article class="metric-card glass-panel">
-          <span>Registrations</span>
-          <strong id="metricRegistrations">0</strong>
-        </article>
-        <article class="metric-card glass-panel">
-          <span>Feedback</span>
-          <strong id="metricFeedback">0</strong>
-        </article>
-        <article class="metric-card glass-panel">
-          <span>Community Posts</span>
-          <strong id="metricPosts">0</strong>
-        </article>
-      </section>
-
-      <nav class="tabs glass-panel" aria-label="Portal tabs">
-        <button class="tab-btn active" data-tab="events" type="button">Activity Center</button>
-        <button class="tab-btn" data-tab="timetable" type="button">Timetable</button>
-        <button class="tab-btn" data-tab="feedback" type="button">Feedback</button>
-        <button class="tab-btn" data-tab="community" type="button">Community</button>
-        <button class="tab-btn" data-tab="about" type="button">About FCITSA</button>
-        <button class="tab-btn admin-only hidden" data-tab="admin" type="button">Admin Dashboard</button>
-      </nav>
-
-      <!-- Activity Center -->
-      <section class="tab-content active" id="events">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Activity Center</p>
-            <h2>Events, posters, and registration</h2>
-          </div>
-          <div class="filter-row">
-            <button class="filter-btn active" data-filter="all" type="button">All</button>
-            <button class="filter-btn" data-filter="talk" type="button">Talks</button>
-            <button class="filter-btn" data-filter="competition" type="button">Competitions</button>
-            <button class="filter-btn" data-filter="volunteer" type="button">Volunteer</button>
-          </div>
-        </div>
-
-        <div class="event-list smart-list" id="eventList"></div>
-      </section>
-
-      <!-- Timetable -->
-      <section class="tab-content" id="timetable">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Weekly Plan</p>
-            <h2>Student timetable and FCITSA briefings</h2>
-          </div>
-        </div>
-
-        <div class="timetable-grid">
-          <article class="schedule-card glass-panel">
-            <h3>Monday</h3>
-            <div class="schedule-item">
-              <span class="time">9:00 AM</span>
-              <div>
-                <strong>Programming Fundamentals</strong>
-                <small>Room A101</small>
-              </div>
-            </div>
-            <div class="schedule-item">
-              <span class="time">2:00 PM</span>
-              <div>
-                <strong>Database Systems</strong>
-                <small>Computer Lab 2</small>
-              </div>
-            </div>
-          </article>
-
-          <article class="schedule-card glass-panel">
-            <h3>Wednesday</h3>
-            <div class="schedule-item">
-              <span class="time">10:00 AM</span>
-              <div>
-                <strong>Web Development</strong>
-                <small>Room B203</small>
-              </div>
-            </div>
-            <div class="schedule-item">
-              <span class="time">3:30 PM</span>
-              <div>
-                <strong>Cybersecurity Basics</strong>
-                <small>Computer Lab 1</small>
-              </div>
-            </div>
-          </article>
-
-          <article class="schedule-card glass-panel">
-            <h3>Friday</h3>
-            <div class="schedule-item">
-              <span class="time">11:00 AM</span>
-              <div>
-                <strong>Group Project Meeting</strong>
-                <small>Discussion Room</small>
-              </div>
-            </div>
-            <div class="schedule-item">
-              <span class="time">4:00 PM</span>
-              <div>
-                <strong>FCITSA Weekly Briefing</strong>
-                <small>Main Hall</small>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Feedback -->
-      <section class="tab-content" id="feedback">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Student Voice</p>
-            <h2>Feedback and tracking board</h2>
-          </div>
-        </div>
-
-        <div class="feedback-layout">
-          <form class="feedback-form glass-panel" id="feedbackForm">
-            <h3>Submit Feedback</h3>
-            <label for="feedbackCategory">Category</label>
-            <select id="feedbackCategory">
-              <option>学习</option>
-              <option>活动建议</option>
-              <option>学生福利</option>
-              <option>设备问题</option>
-              <option>其他</option>
-            </select>
-
-            <label for="feedbackMessage">Message</label>
-            <textarea id="feedbackMessage" placeholder="Write your feedback here..." required></textarea>
-
-            <label class="check-row">
-              <input type="checkbox" id="anonymousFeedback" checked />
-              Submit anonymously
-            </label>
-
-            <button class="primary-btn" type="submit">Submit Feedback</button>
-          </form>
-
-          <div class="feedback-board smart-list" id="feedbackBoard"></div>
-        </div>
-      </section>
-
-      <!-- Community -->
-      <section class="tab-content" id="community">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Community Board</p>
-            <h2>Discussion, lost & found, and student help</h2>
-          </div>
-        </div>
-
-        <div class="community-layout">
-          <form class="post-form glass-panel" id="postForm">
-            <h3>Create a Post</h3>
-            <label for="postTitle">Title</label>
-            <input type="text" id="postTitle" placeholder="Example: Looking for teammates" required />
-
-            <label for="postTag">Tag</label>
-            <select id="postTag">
-              <option>#组队</option>
-              <option>#二手书</option>
-              <option>#失物招领</option>
-              <option>#学习讨论</option>
-              <option>#活动交流</option>
-            </select>
-
-            <label for="postContent">Content</label>
-            <textarea id="postContent" placeholder="Write your discussion here..." required></textarea>
-
-            <button class="primary-btn" type="submit">Post Discussion</button>
-          </form>
-
-          <div>
-            <aside class="hot-posts glass-panel">
-              <h3>Hot Topics</h3>
-              <div id="hotPostsMini"></div>
-            </aside>
-
-            <div class="posts-list smart-list" id="postsContainer"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- About -->
-      <section class="tab-content" id="about">
-        <div class="about-grid">
-          <article class="about-card glass-panel">
-            <p class="eyebrow">About FCITSA</p>
-            <h2>Student welfare, IT activities, esports, and community service.</h2>
-            <p>FCIT Student Association supports students through activity planning, information sharing, community building, and feedback collection.</p>
-          </article>
-
-          <article class="about-card glass-panel">
-            <h3>Platform Idea</h3>
-            <p>This website is designed as a digital service counter for FCIT students: events, timetable, registration, forum, feedback, and admin overview in one place.</p>
-          </article>
-
-          <article class="about-card glass-panel">
-            <h3>Sponsor Area</h3>
-            <div class="sponsor-row">
-              <span>Future Sponsor</span>
-              <span>Faculty Partner</span>
-              <span>Tech Club</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Admin Dashboard -->
-      <section class="tab-content" id="admin">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Admin Only</p>
-            <h2>Committee management dashboard</h2>
-          </div>
-        </div>
-
-        <div class="admin-grid">
-          <article class="admin-card glass-panel">
-            <span>Total Signups</span>
-            <strong id="adminSignupCount">0</strong>
-            <button class="secondary-btn admin-action" data-action="export" type="button">Export Demo</button>
-          </article>
-
-          <article class="admin-card glass-panel">
-            <span>Feedback Received</span>
-            <strong id="adminFeedbackCount">0</strong>
-            <button class="secondary-btn admin-action" data-action="moderate" type="button">Moderation Demo</button>
-          </article>
-
-          <article class="admin-card glass-panel">
-            <span>Publishing Tools</span>
-            <strong>Ready</strong>
-            <button class="secondary-btn admin-action" data-action="publish" type="button">Publish Demo</button>
-          </article>
-
-          <article class="admin-card glass-panel">
-            <span>Presentation Mode</span>
-            <strong>Preview</strong>
-            <button class="secondary-btn admin-action" data-action="screenshot" type="button">Screenshot Demo</button>
-          </article>
-        </div>
-      </section>
-    </div>
+  </header>
+  <main aria-live="polite">
+    <section id="home" tabindex="0" aria-labelledby="title0">
+      <div><h1 id="title0">Home</h1>
+      <p>FCITSA announcements, upcoming events and your personal timetable will be displayed here.</p></div>
+    </section>
+    <section id="events" tabindex="0" aria-labelledby="title1" hidden>
+      <div><h1 id="title1">Events</h1>
+      <p>Discover and participate in FCITSA events and BangBangSeng badminton sessions.</p></div>
+    </section>
+    <section id="explore" tabindex="0" aria-labelledby="title2" hidden>
+      <div><h1 id="title2">Explore</h1>
+      <p>Discover student projects, interactive applications and games created by students.</p></div>
+    </section>
+    <section id="community" tabindex="0" aria-labelledby="title3" hidden>
+      <div><h1 id="title3">Community</h1>
+      <p>Connect with the FCITSA community through discussions, WhatsApp and feedback.</p></div>
+    </section>
   </main>
-
-  <dialog class="registration-modal" id="registrationModal">
-    <form method="dialog" class="modal-card glass-panel">
-      <button type="button" class="modal-close" id="closeModal">×</button>
-      <p class="eyebrow">Event Registration</p>
-      <h2 id="modalEventTitle">Event Title</h2>
-
-      <div id="registrationForm">
-        <label for="regName">Full Name</label>
-        <input id="regName" type="text" placeholder="Your name" required />
-
-        <label for="regStudentId">Student ID</label>
-        <input id="regStudentId" type="text" placeholder="Example: A23FC0123" required />
-
-        <label for="regEmail">Email</label>
-        <input id="regEmail" type="email" placeholder="student@email.com" required />
-
-        <button class="primary-btn" type="submit">Confirm Registration</button>
-      </div>
-
-      <p class="ticket-output" id="ticketOutput">A digital ticket ID will be generated after successful registration.</p>
-    </form>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="script.js" defer></script>
+  <div id="overlay" hidden>
+    <aside id="profile" aria-label="Membership profile" tabindex="-1">
+      <button id="card" aria-label="Flip membership card" aria-pressed="false" aria-describedby="card-description">
+        <span class="faces" aria-hidden="true">
+          <span class="face front">
+            <span class="card-heading"><span class="logo" data-placeholder="logos/fcitsa/fcitsa.svg">Logo</span>FCITSA Membership Card</span>
+            <strong data-field="name"></strong>
+            <span class="credentials"></span>
+            <!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-rotate-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</svg>
+          </span>
+          <span class="face back">
+            <span class="qr" data-placeholder="membership/demo-qr.svg">QR</span>
+            <b>Demo QR placeholder</b>
+            <span>Scan to verify membership</span>
+            <span>Student ID · <span data-field="student"></span></span>
+            <span>Joined · <span data-field="joined"></span></span>
+            <!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-rotate-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+</svg>
+          </span>
+        </span>
+      </button>
+      <span hidden id="card-description"></span>
+      <section class="details"><h2>Membership Details</h2><dl></dl></section>
+    </aside>
+  </div>
+  <footer>
+    <nav aria-label="Primary">
+      <button aria-controls="home" aria-current="page"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-house"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>Home</button>
+      <button aria-controls="events"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+</svg>Events</button>
+      <button aria-controls="explore"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-compass"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+  <circle cx="12" cy="12" r="10" />
+</svg>Explore</button>
+      <button aria-controls="community"><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-users-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+</svg>Community</button>
+    </nav>
+  </footer>
 </body>
 </html>
+

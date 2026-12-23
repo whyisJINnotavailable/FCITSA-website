@@ -1,0 +1,27 @@
+﻿@supports (height: 1dvh) {
+  body { --top: 7dvh; --bottom: 8dvh }
+}
+@media (orientation: landscape) {
+  body { --top: 8vh; --bottom: 10vh }
+  @supports (height: 1dvh) {
+    body { --top: 8dvh; --bottom: 10dvh }
+  }
+}
+@media (orientation: landscape) and (min-width: 41rem) {
+  #profile { width: min(100%, 55rem); grid-template-columns: 1.1fr 1fr; align-items: center }
+}
+@media (max-width: 22rem) {
+  .bar { padding-inline: 8px }
+  .brand { gap: 6px }
+  #profile { padding: 9px }
+  nav button { font-size: .7rem }
+}
+@media (max-height: 28rem) {
+  #profile { padding: 9px }
+  dt, dd { padding-block: .25em }
+  h1::before { margin-bottom: .4rem }
+  p { margin-top: .4rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
